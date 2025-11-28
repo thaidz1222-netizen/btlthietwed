@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHOP QUANG THÁI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Modal styles (gộp vào luôn cho tiện) */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(10,10,10,0.85);
+      align-items: center; justify-content: center;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 1rem;
+      max-width: 500px;
+      width: 90vw;
+      padding: 2rem;
+      position: relative;
+      animation: fadeIn 0.5s;
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: #FF4D4F; color: #fff; border: none;
+      border-radius: 999px; padding: 0.3rem 1rem;
+      font-weight: bold; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>SHOP QUANG THÁI</h1>
+      <p>Quần áo chất lượng uy tín thời trang cao cấp</p>
+      <a href="#shop" class="cta">Mua Sắm</a>
+    </div>
+  </header>
+
+  <section class="event">
+    <h2>Sự kiện sắp tới</h2>
+    <div class="countdown" id="countdown"></div>
+  </section>
+
+  <section class="products" id="shop">
+    <h2>Sản phẩm nổi bật</h2>
+    <div class="product-grid">
+      <!-- 6 sản phẩm mẫu, click mở modal chi tiết -->
+      <div class="product-card" onclick="openModal('product')">
+        <img src="dsq1.jpg" alt="Hoodie Black">
+        <h3>Quần DSQ2 Quảng Châu Rách Nhẹ Siêu Vip</h3>
+        <p class="price">850.000₫</p>
+      </div>
+      <div class="product-card" onclick="openModal('product2')">
+        <img src="dsq2g.jpg" alt="Tee White">
+        <h3>Áo DSQ 2 LÁ PHONG HÀNG SIÊU CẤP</h3>
+        <p class="price">650.000₫</p>
+      </div>
+      <div class="product-card" onclick="openModal('product3')">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Jacket Neon">
+        <h3>Jacket Neon</h3>
+        <p class="price">1.290.000₫</p>
+      </div>
+      <div class="product-card" onclick="openModal('product4')">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Tee Gray">
+        <h3>Tee Gray</h3>
+        <p class="price">420.000₫</p>
+      </div>
+      <div class="product-card" onclick="openModal('product5')">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Hoodie White">
+        <h3>Hoodie White</h3>
+        <p class="price">820.000₫</p>
+      </div>
+      <div class="product-card" onclick="openModal('product6')">
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=400&q=80" alt="Jacket Black">
+        <h3>Jacket Black</h3>
+        <p class="price">1.150.000₫</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lookbook">
+    <h2>Lookbook</h2>
+    <div class="lookbook-gallery">
+      <!-- 6 ảnh lookbook Unsplash -->
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80" alt="Lookbook 1">
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80" alt="Lookbook 2">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Lookbook 3">
+      <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" alt="Lookbook 4">
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Lookbook 5">
+      <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80" alt="Lookbook 6">
+    </div>
+  </section>
+
+  <section class="blog">
+    <h2>Blog</h2>
+    <div class="blog-list">
+      <!-- 4 bài blog mẫu, click mở modal chi tiết -->
+      <div class="blog-card" onclick="openModal('blog')">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80" alt="Blog 1">
+        <h3>Streetwear Trends 2025</h3>
+        <p>Discover the hottest streetwear trends for 2025 and how to style them.</p>
+      </div>
+      <div class="blog-card" onclick="openModal('blog2')">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Blog 2">
+        <h3>Interview: Model Life</h3>
+        <p>Exclusive interview with our featured model about street style and fashion.</p>
+      </div>
+      <div class="blog-card" onclick="openModal('blog3')">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Blog 3">
+        <h3>Event Recap</h3>
+        <p>Highlights from our latest streetwear event and pop-up experience.</p>
+      </div>
+      <div class="blog-card" onclick="openModal('blog4')">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Blog 4">
+        <h3>Social Feed</h3>
+        <p>Follow us on Instagram and TikTok for daily streetwear inspiration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <h2>Đăng ký nhận tin</h2>
+    <form class="newsletter-form">
+      <input type="email" placeholder="Email của bạn" required>
+      <button type="submit">Đăng ký</button>
+    </form>
+  </section>
+  <section class="auth">
+  <h2>Đăng nhập / Đăng ký</h2>
+  <div class="auth-buttons">
+    <button onclick="openModal('login')">Đăng nhập</button>
+    <button onclick="openModal('register')">Đăng ký</button>
+  </div>
+  </section>
+  <footer>
+    <p>&copy; 2025 Minimal Streetwear. All rights reserved.</p>
+  </footer>
+
+  <!-- Modal chi tiết sản phẩm -->
+  <div class="modal" id="modal-product">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">Đóng</button>
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Hoodie Black" style="width:100%;border-radius:1rem;">
+      <h1>Hoodie Black</h1>
+      <p class="price">790.000₫</p>
+      <p>Hoodie chất liệu cotton cao cấp, thiết kế tối giản, phù hợp phong cách streetwear hiện đại.</p>
+      <form class="add-cart-form">
+        <label>Size:
+          <select>
+            <option>S</option><option>M</option><option>L</option><option>XL</option>
+          </select>
+        </label>
+        <label>Màu:
+          <select>
+            <option>Đen</option><option>Trắng</option>
+          </select>
+        </label>
+        <button type="submit">Thêm vào giỏ hàng</button>
+      </form>
+      <div class="tags">
+        <span>#hoodie</span>
+        <span>#minimal</span>
+        <span>#streetwear</span>
+      </div>
+    </div>
+  </div>
+  <!-- Modal chi tiết blog -->
+  <div class="modal" id="modal-blog">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">Đóng</button>
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80" alt="Streetwear Trends 2025" style="width:100%;border-radius:1rem;">
+      <h1>Streetwear Trends 2025</h1>
+      <div class="blog-meta">
+        <span>24/11/2025</span> · <span>Xu hướng</span>
+      </div>
+      <article>
+        <p>2025 là năm bùng nổ của phong cách streetwear tối giản, mạnh mẽ, với các gam màu đen, trắng, xám và điểm nhấn neon. Các mẫu hoodie, tee, jacket được phối layer sáng tạo, kết hợp phụ kiện cá tính.</p>
+        <p>Chúng tôi đã phỏng vấn các model nổi bật và tổng hợp xu hướng hot nhất từ các sự kiện streetwear toàn cầu.</p>
+        <blockquote>“Streetwear không chỉ là thời trang, mà còn là lifestyle.”</blockquote>
+        <p>Đừng quên theo dõi Instagram và TikTok của chúng tôi để cập nhật hình ảnh lookbook mới nhất!</p>
+      </article>
+      <div class="blog-share">
+        <button>Chia sẻ Facebook</button>
+        <button>Chia sẻ Instagram</button>
+      </div>
+      <section class="related-blogs">
+        <h2>Bài viết liên quan</h2>
+        <div class="blog-list">
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Interview">
+            <h3>Interview: Model Life</h3>
+          </div>
+          <div class="blog-card">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Event Recap">
+            <h3>Event Recap</h3>
+          </div>
+        </div>
+      </section>
+      <section class="social-feed">
+        <h2>Social Feed</h2>
+        <div class="social-embed">
+          <iframe src="https://www.instagram.com/p/CwQwQwQwQwQ/embed" width="320" height="400" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+        </div>
+      </section>
+    </div>
+  </div>
+  <!-- Modal cho các sản phẩm/blog khác (demo, chỉ hiện modal đầu) -->
+  <script>
+    // Countdown event
+    const countdown = document.getElementById('countdown');
+    const eventDate = new Date('2025-12-31T23:59:59');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = eventDate - now;
+      if (diff <= 0) {
+        countdown.textContent = "Sự kiện đã diễn ra!";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      countdown.textContent = `${days} ngày ${hours} giờ ${mins} phút ${secs} giây`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Modal logic mới: hỗ trợ đăng nhập/đăng ký
+    function openModal(type) {
+      if(type === 'login') {
+        document.getElementById('modal-login').classList.add('active');
+      } else if(type === 'register') {
+        document.getElementById('modal-register').classList.add('active');
+      } else if(type.startsWith('product')) {
+        document.getElementById('modal-product').classList.add('active');
+      } else if(type.startsWith('blog')) {
+        document.getElementById('modal-blog').classList.add('active');
+      }
+    }
+    function closeModal() {
+      document.getElementById('modal-product').classList.remove('active');
+      document.getElementById('modal-blog').classList.remove('active');
+      document.getElementById('modal-login').classList.remove('active');
+      document.getElementById('modal-register').classList.remove('active');
+    }
+    window.onclick = function(event) {
+      if(event.target.classList.contains('modal')) closeModal();
+    }
+    <!-- Modal Đăng nhập -->
+<div class="modal" id="modal-login">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">Đóng</button>
+    <h2>Đăng nhập tài khoản</h2>
+    <form class="auth-form" onsubmit="event.preventDefault(); alert('Đăng nhập thành công!'); closeModal();">
+      <label>Email:
+        <input type="email" required placeholder="Nhập email">
+      </label>
+      <label>Mật khẩu:
+        <input type="password" required placeholder="Nhập mật khẩu">
+      </label>
+      <button type="submit">Đăng nhập</button>
+    </form>
+    <p style="margin-top:1rem;">Chưa có tài khoản? <a href="#" onclick="closeModal(); openModal('register'); return false;" style="color:#FF4D4F;">Đăng ký ngay</a></p>
+  </div>
+</div>
+<!-- Modal Đăng ký -->
+<div class="modal" id="modal-register">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">Đóng</button>
+    <h2>Đăng ký tài khoản mới</h2>
+    <form class="auth-form" onsubmit="event.preventDefault(); alert('Đăng ký thành công!'); closeModal();">
+      <label>Email:
+        <input type="email" required placeholder="Nhập email">
+      </label>
+      <label>Mật khẩu:
+        <input type="password" required placeholder="Tạo mật khẩu">
+      </label>
+      <label>Nhập lại mật khẩu:
+        <input type="password" required placeholder="Nhập lại mật khẩu">
+      </label>
+      <button type="submit">Đăng ký</button>
+    </form>
+    <p style="margin-top:1rem;">Đã có tài khoản? <a href="#" onclick="closeModal(); openModal('login'); return false;" style="color:#FF4D4F;">Đăng nhập</a></p>
+  </div>
+</div>
+  </script>
+</body>
+</html>
